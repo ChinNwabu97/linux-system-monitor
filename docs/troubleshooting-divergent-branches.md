@@ -1,7 +1,7 @@
-Troubleshooting Log: Reconciling Divergent Branches in Git
+# Troubleshooting Log: Reconciling Divergent Branches in Git
 
 
-Issue Summary
+## Issue Summary
 
 When attempting to sync a local Git repository on a Linux VM with a remote GitHub repository (git push / git pull), Git blocked the operation due to divergent branches—meaning both the local machine and the remote repository had separate, unshared commits.
 
