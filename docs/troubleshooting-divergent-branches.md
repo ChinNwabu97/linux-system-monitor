@@ -5,13 +5,13 @@
 
 When attempting to sync a local Git repository on a Linux VM with a remote GitHub repository (git push / git pull), Git blocked the operation due to divergent branches—meaning both the local machine and the remote repository had separate, unshared commits.
 
-Root Cause
+## Root Cause
 
 • Local commits: Changes were committed locally on the Linux VM (git commit).
 • Remote commits: Changes existed on the remote GitHub repository (such as an initialized README.md or web edits) that had not yet been pulled down to the local VM.
 • Because neither branch was a direct ancestor of the other, Git paused and required a reconciliation strategy before allowing a push or pull.
 
-Resolution Steps
+## Resolution Steps
 
 1. Configure Rebase as the Pull Strategy
 Set Git to rebase local commits on top of incoming remote changes rather than creating an extra merge commit:bash
@@ -27,7 +27,7 @@ Uploaded the updated, linear commit history to the remote repository:bash
 git push -u origin main
 Use code with caution.
 
-Key Takeaways
+## Key Takeaways
 
 • Always initialize empty repos when migrating existing code: Creating a README.md or .gitignore on GitHub before pushing existing local commits creates an immediate branch divergence.
 • Rebase vs. Merge: Using pull.rebase true keeps single-developer commit histories clean and linear without unnecessary merge commits, though pull.rebase false (merge) is preferred on shared team branches to avoid rewriting public history.
